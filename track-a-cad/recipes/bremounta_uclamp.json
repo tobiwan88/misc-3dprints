@@ -1,0 +1,574 @@
+{
+ "part": "bremounta_uclamp",
+ "params": [
+  "desk.thickness",
+  "strip.width",
+  "strip.body_h",
+  "uscrew.y",
+  "uscrew.len",
+  "uscrew.bolt_d",
+  "uscrew.nut_af",
+  "uscrew.nut_h",
+  "uscrew.nut_clear",
+  "uscrew.boss_l",
+  "uscrew.boss_h",
+  "uscrew.floor",
+  "pad.size",
+  "pad.h",
+  "pad.clear",
+  "pad.pocket_d",
+  "pad.chamfer_top",
+  "pad.chamfer_bot",
+  "uclamp.width",
+  "uclamp.spine_t",
+  "uclamp.top_t",
+  "uclamp.top_len",
+  "uclamp.bot_t",
+  "uclamp.hook_t",
+  "uclamp.hook_h",
+  "uclamp.felt_t",
+  "uclamp.clear_top",
+  "uclamp.gap_bot",
+  "uclamp.front_clear",
+  "uclamp.relief_h",
+  "uclamp.relief_y",
+  "uclamp.inner_r_top",
+  "uclamp.inner_r_bot",
+  "uclamp.outer_r",
+  "uclamp.endstop_t",
+  "uclamp.endstop_h",
+  "uclamp.slot_chamfer",
+  "uclamp.felt_compress",
+  "load.design_n:",
+  "load.static_n:",
+  "load.clamp_force_n:",
+  "load.sigma_allow_mpa:",
+  "load.print_factor:",
+  "load.sf_min:",
+  "load.e_mpa:"
+ ],
+ "derived": [
+  [
+   "g_top",
+   "desk_thickness + uclamp_felt_t + uclamp_clear_top",
+   "underside of the top-lip contact pad"
+  ],
+  [
+   "g_root",
+   "g_top + uclamp_relief_h",
+   "underside of the top lip at the spine (desk-edge relief)"
+  ],
+  [
+   "z_top",
+   "g_root + uclamp_top_t",
+   "top of the top lip"
+  ],
+  [
+   "pad_up",
+   "pad_h - pad_pocket_d",
+   "pad height above the bottom lip"
+  ],
+  [
+   "z_bot",
+   "-(strip_body_h + pad_up + uclamp_gap_bot)",
+   "top of the bottom lip"
+  ],
+  [
+   "z_low",
+   "z_bot - uclamp_bot_t",
+   "underside of the bottom lip"
+  ],
+  [
+   "y_front",
+   "strip_width + uclamp_front_clear",
+   "inner face of the front hook"
+  ],
+  [
+   "nut_r",
+   "(uscrew_nut_af + uscrew_nut_clear)/sqrt(3)",
+   "nut slot reach past the bolt axis"
+  ],
+  [
+   "z_slot",
+   "z_low - uscrew_boss_h + uscrew_floor",
+   "bottom of the nut slot"
+  ],
+  [
+   "pocket",
+   "pad_size + 2*pad_clear",
+   "square pad pocket"
+  ],
+  [
+   "lift",
+   "uscrew_len - uscrew_boss_h - uclamp_bot_t + pad_pocket_d",
+   "pad rise at full screw stroke"
+  ]
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "UProfileSk"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-uclamp_spine_t",
+      "z_low"
+     ],
+     [
+      "y_front + uclamp_hook_t",
+      "z_low"
+     ],
+     [
+      "y_front + uclamp_hook_t",
+      "z_bot + uclamp_hook_h"
+     ],
+     [
+      "y_front",
+      "z_bot + uclamp_hook_h"
+     ],
+     [
+      "y_front",
+      "z_bot"
+     ],
+     [
+      "0",
+      "z_bot"
+     ],
+     [
+      "0",
+      "g_root"
+     ],
+     [
+      "uclamp_relief_y",
+      "g_root"
+     ],
+     [
+      "uclamp_relief_y",
+      "g_top"
+     ],
+     [
+      "uclamp_top_len",
+      "g_top"
+     ],
+     [
+      "uclamp_top_len",
+      "z_top"
+     ],
+     [
+      "-uclamp_spine_t",
+      "z_top"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "uclamp_width",
+    "name": "UBody",
+    "body_name": "Part"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "0",
+     "0",
+     "z_bot"
+    ],
+    "length": "uclamp_endstop_t",
+    "width": "y_front",
+    "height": "uclamp_endstop_h",
+    "operation": "join",
+    "name": "EndStop"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "0",
+     "uscrew_y - uscrew_boss_l/2",
+     "z_low - uscrew_boss_h"
+    ],
+    "length": "uclamp_width",
+    "width": "uscrew_boss_l",
+    "height": "uscrew_boss_h",
+    "operation": "join",
+    "name": "ScrewBoss"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "uclamp_width/2 - pocket/2",
+     "uscrew_y - pocket/2",
+     "z_bot - pad_pocket_d"
+    ],
+    "length": "pocket",
+    "width": "pocket",
+    "height": "pad_pocket_d + uclamp_clear_top",
+    "operation": "cut",
+    "name": "PadPocket"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "uscrew_bolt_d",
+    "height": "uscrew_boss_h + uclamp_bot_t",
+    "base": [
+     "uclamp_width/2",
+     "uscrew_y",
+     "z_low - uscrew_boss_h - uclamp_clear_top"
+    ],
+    "operation": "cut",
+    "name": "BoltHole"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-uclamp_clear_top",
+     "uscrew_y - (uscrew_nut_af + uscrew_nut_clear)/2",
+     "z_slot"
+    ],
+    "length": "uclamp_width/2 + nut_r + uclamp_clear_top",
+    "width": "uscrew_nut_af + uscrew_nut_clear",
+    "height": "uscrew_nut_h + uscrew_nut_clear",
+    "operation": "cut",
+    "name": "NutSlot"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      "0",
+      "uscrew_y - (uscrew_nut_af + uscrew_nut_clear)/2",
+      "z_slot + (uscrew_nut_h + uscrew_nut_clear)/2"
+     ],
+     [
+      "0",
+      "uscrew_y + (uscrew_nut_af + uscrew_nut_clear)/2",
+      "z_slot + (uscrew_nut_h + uscrew_nut_clear)/2"
+     ],
+     [
+      "0",
+      "uscrew_y",
+      "z_slot"
+     ],
+     [
+      "0",
+      "uscrew_y",
+      "z_slot + uscrew_nut_h + uscrew_nut_clear"
+     ]
+    ],
+    "distance": "uclamp_slot_chamfer",
+    "name": "SlotChamfer"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      "uclamp_width/2",
+      "0",
+      "g_root"
+     ]
+    ],
+    "radius": "uclamp_inner_r_top",
+    "name": "InnerFilletTop"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      "uclamp_width/2",
+      "0",
+      "z_bot"
+     ]
+    ],
+    "radius": "uclamp_inner_r_bot",
+    "name": "InnerFilletBot"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      "uclamp_width/2",
+      "-uclamp_spine_t",
+      "z_low"
+     ],
+     [
+      "uclamp_width/2",
+      "-uclamp_spine_t",
+      "z_top"
+     ],
+     [
+      "uclamp_width/2",
+      "uclamp_top_len",
+      "z_top"
+     ],
+     [
+      "uclamp_width/2",
+      "y_front + uclamp_hook_t",
+      "z_low"
+     ],
+     [
+      "uclamp_width/2",
+      "y_front + uclamp_hook_t",
+      "z_bot + uclamp_hook_h"
+     ]
+    ],
+    "radius": "uclamp_outer_r",
+    "name": "OuterFillet"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "desk keep-out, seated (square 15 mm edge)",
+   "kind": "clear",
+   "max_mm3": 0.5,
+   "steps": [
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       "-1",
+       "0",
+       "g_top - uclamp_felt_t - desk_thickness"
+      ],
+      "length": "uclamp_width + 2",
+      "width": "uclamp_top_len + 10",
+      "height": "desk_thickness",
+      "operation": "cut",
+      "targets": [
+       "Part"
+      ],
+      "name": "KeepOut"
+     }
+    }
+   ]
+  },
+  {
+   "name": "strip keep-out, seated against the desk",
+   "kind": "clear",
+   "max_mm3": 0.5,
+   "steps": [
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       "uclamp_endstop_t",
+       "0",
+       "-strip_body_h"
+      ],
+      "length": "uclamp_width",
+      "width": "strip_width",
+      "height": "strip_body_h",
+      "operation": "cut",
+      "targets": [
+       "Part"
+      ],
+      "name": "KeepOut"
+     }
+    }
+   ]
+  },
+  {
+   "name": "strip keep-out, resting on retracted pad + felt",
+   "kind": "clear",
+   "max_mm3": 0.5,
+   "steps": [
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       "uclamp_endstop_t",
+       "0",
+       "z_bot + pad_up + uclamp_felt_t"
+      ],
+      "length": "uclamp_width",
+      "width": "strip_width",
+      "height": "strip_body_h",
+      "operation": "cut",
+      "targets": [
+       "Part"
+      ],
+      "name": "KeepOut"
+     }
+    }
+   ]
+  },
+  {
+   "name": "end stop meets the strip end face",
+   "kind": "hits",
+   "min_mm3": 1.0,
+   "steps": [
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       "0",
+       "0",
+       "z_bot + pad_up"
+      ],
+      "length": "uclamp_endstop_t",
+      "width": "strip_width",
+      "height": "strip_body_h",
+      "operation": "cut",
+      "targets": [
+       "Part"
+      ],
+      "name": "KeepOut"
+     }
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "name": "SF spine, preload + pull + dead load",
+   "value": "load_sigma_allow_mpa / ((load_clamp_force_n*(uscrew_y + uclamp_spine_t/2) + (load_design_n + load_static_n)*(strip_width/2 + uclamp_spine_t/2))/(uclamp_width*uclamp_spine_t^2/6*load_print_factor) + (load_clamp_force_n + (load_design_n + load_static_n))/(uclamp_width*uclamp_spine_t))",
+   "min": "load_sf_min"
+  },
+  {
+   "name": "SF top lip root, preload + pull + dead load",
+   "value": "load_sigma_allow_mpa / ((load_clamp_force_n*(uscrew_y + uclamp_spine_t/2) + (load_design_n + load_static_n)*(strip_width/2 + uclamp_spine_t/2))/(uclamp_width*uclamp_top_t^2/6*load_print_factor))",
+   "min": "load_sf_min"
+  },
+  {
+   "name": "SF bottom lip root, preload + pull + dead load",
+   "value": "load_sigma_allow_mpa / ((load_clamp_force_n*(uscrew_y + uclamp_spine_t/2) + (load_design_n + load_static_n)*(strip_width/2 + uclamp_spine_t/2))/(uclamp_width*uclamp_bot_t^2/6*load_print_factor))",
+   "min": "load_sf_min"
+  },
+  {
+   "name": "SF spine, pull + dead load without preload",
+   "value": "load_sigma_allow_mpa / ((load_design_n + load_static_n)*(strip_width/2 + uclamp_spine_t/2)/(uclamp_width*uclamp_spine_t^2/6*load_print_factor) + (load_design_n + load_static_n)/(uclamp_width*uclamp_spine_t))",
+   "min": "load_sf_min"
+  },
+  {
+   "name": "frame opening at 150 N: margin to 1.5 mm limit",
+   "value": "1.5 - (load_clamp_force_n*(uscrew_y + uclamp_spine_t/2)^2*(z_top - z_low)/(load_e_mpa*(uclamp_width*uclamp_spine_t^3/12*load_print_factor)) + load_clamp_force_n*(uscrew_y + uclamp_spine_t/2)^3/(3*load_e_mpa*(uclamp_width*uclamp_top_t^3/12*load_print_factor)) + load_clamp_force_n*(uscrew_y + uclamp_spine_t/2)^3/(3*load_e_mpa*(uclamp_width*uclamp_bot_t^3/12*load_print_factor)))",
+   "min": "0"
+  },
+  {
+   "name": "screw reach: lift - gap - felt - frame opening",
+   "value": "lift - uclamp_gap_bot - uclamp_felt_compress - (load_clamp_force_n*(uscrew_y + uclamp_spine_t/2)^2*(z_top - z_low)/(load_e_mpa*(uclamp_width*uclamp_spine_t^3/12*load_print_factor)) + load_clamp_force_n*(uscrew_y + uclamp_spine_t/2)^3/(3*load_e_mpa*(uclamp_width*uclamp_top_t^3/12*load_print_factor)) + load_clamp_force_n*(uscrew_y + uclamp_spine_t/2)^3/(3*load_e_mpa*(uclamp_width*uclamp_bot_t^3/12*load_print_factor)))",
+   "min": "0.5"
+  },
+  {
+   "name": "pad straight guidance at full stroke",
+   "value": "pad_pocket_d - lift - pad_chamfer_bot",
+   "min": "1"
+  },
+  {
+   "name": "hook engagement, strip seated on desk",
+   "value": "(z_bot + uclamp_hook_h) + strip_body_h",
+   "min": "5"
+  },
+  {
+   "name": "hook engagement, strip on retracted pad + felt",
+   "value": "uclamp_hook_h - pad_up - uclamp_felt_t",
+   "min": "5"
+  },
+  {
+   "name": "nut slot floor (bolt reaction)",
+   "value": "uscrew_floor",
+   "min": "3"
+  },
+  {
+   "name": "nut seats below the lip",
+   "value": "uscrew_boss_h - uscrew_floor - uscrew_nut_h - uscrew_nut_clear",
+   "min": "0"
+  },
+  {
+   "name": "desk clearance incl. felt",
+   "value": "g_top - desk_thickness - uclamp_felt_t",
+   "min": "0.3"
+  },
+  {
+   "name": "top-lip pad reaches past the load line",
+   "value": "uclamp_top_len - strip_width/2",
+   "min": "10"
+  },
+  {
+   "name": "pocket wall beside pad",
+   "value": "(uclamp_width - pocket)/2",
+   "min": "3"
+  },
+  {
+   "name": "pocket clear of bottom root fillet",
+   "value": "uscrew_y - pocket/2 - uclamp_inner_r_bot",
+   "min": "3"
+  },
+  {
+   "name": "hook engagement, worst case (full stroke + felt)",
+   "value": "uclamp_hook_h - pad_up - lift - uclamp_felt_t",
+   "min": "5"
+  }
+ ],
+ "radii": [
+  {
+   "name": "bolt hole r3.4 (M6, horizontal in print)",
+   "point": [
+    "uclamp_width/2",
+    "uscrew_y",
+    "z_low"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "r": "uscrew_bolt_d/2"
+  }
+ ],
+ "probes": [
+  {
+   "name": "desk 25 mm rebuilds",
+   "set": {
+    "desk_thickness": "25 mm"
+   }
+  },
+  {
+   "name": "strip 45 mm rebuilds",
+   "set": {
+    "strip_body_h": "45 mm"
+   }
+  },
+  {
+   "name": "short end stop (8 mm) rebuilds",
+   "set": {
+    "uclamp_endstop_h": "8 mm"
+   }
+  },
+  {
+   "name": "slot chamfer cuts",
+   "set": {},
+   "acts": "SlotChamfer"
+  }
+ ]
+}

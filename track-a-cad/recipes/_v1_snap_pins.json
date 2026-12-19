@@ -1,0 +1,516 @@
+{
+ "part": "bremounta_clamp",
+ "params": [
+  "desk.thickness",
+  "desk.gap_extra",
+  "strip.width",
+  "strip.hole_spacing",
+  "strip.hole_d",
+  "strip.flange_t",
+  "strip.offset_y",
+  "clamp.width",
+  "clamp.spine_t",
+  "clamp.top_t",
+  "clamp.top_len",
+  "clamp.arm_t",
+  "clamp.arm_extra",
+  "clamp.inner_r",
+  "clamp.outer_r",
+  "screw.y",
+  "screw.bolt_d",
+  "screw.nut_af",
+  "screw.nut_h",
+  "screw.boss_l",
+  "screw.boss_h",
+  "pin.t",
+  "pin.w",
+  "pin.head_w",
+  "pin.slot_w",
+  "pin.tip_w",
+  "pin.head_len",
+  "pin.flange_clear",
+  "pin.root_overlap",
+  "strip.body_h"
+ ],
+ "derived": [
+  [
+   "gap",
+   "desk_thickness + desk_gap_extra",
+   "jaw opening"
+  ],
+  [
+   "arm_end",
+   "strip_offset_y + strip_width + clamp_arm_extra",
+   "front end of lower arm"
+  ],
+  [
+   "hole_y1",
+   "strip_offset_y + (strip_width - strip_hole_spacing)/2",
+   "rear strip hole"
+  ],
+  [
+   "hole_y2",
+   "hole_y1 + strip_hole_spacing",
+   "front strip hole"
+  ],
+  [
+   "z_root",
+   "-clamp_arm_t + pin_root_overlap",
+   "tine root inside arm"
+  ],
+  [
+   "z_sh",
+   "-clamp_arm_t - strip_flange_t - pin_flange_clear",
+   "pin shoulder"
+  ],
+  [
+   "z_tip",
+   "z_sh - pin_head_len",
+   "pin tip"
+  ]
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "ClampProfileSk"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-clamp_spine_t",
+      "-clamp_arm_t"
+     ],
+     [
+      "arm_end",
+      "-clamp_arm_t"
+     ],
+     [
+      "arm_end",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "gap"
+     ],
+     [
+      "clamp_top_len",
+      "gap"
+     ],
+     [
+      "clamp_top_len",
+      "gap + clamp_top_t"
+     ],
+     [
+      "-clamp_spine_t",
+      "gap + clamp_top_t"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "clamp_width",
+    "name": "ClampBody",
+    "body_name": "Part"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "0",
+     "screw_y - screw_boss_l/2",
+     "-clamp_arm_t - screw_boss_h"
+    ],
+    "length": "clamp_width",
+    "width": "screw_boss_l",
+    "height": "screw_boss_h",
+    "operation": "join",
+    "name": "ScrewBoss"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_bolt_d",
+    "height": "clamp_arm_t + screw_boss_h + 2*pin_root_overlap",
+    "base": [
+     "clamp_width/2",
+     "screw_y",
+     "-clamp_arm_t - screw_boss_h - pin_root_overlap"
+    ],
+    "operation": "cut",
+    "name": "BoltHole"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-clamp_arm_t - screw_boss_h",
+    "name": "NutTrapSk"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     "clamp_width/2",
+     "screw_y"
+    ],
+    "radius": "screw_nut_af/2",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "screw_nut_h",
+    "operation": "cut",
+    "name": "NutTrap"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "PinSk"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "hole_y1 - pin_w/2",
+      "z_root"
+     ],
+     [
+      "hole_y1 - pin_w/2",
+      "z_sh"
+     ],
+     [
+      "hole_y1 - pin_head_w/2",
+      "z_sh"
+     ],
+     [
+      "hole_y1 - pin_tip_w/2",
+      "z_tip"
+     ],
+     [
+      "hole_y1 - pin_slot_w/2",
+      "z_tip"
+     ],
+     [
+      "hole_y1 - pin_slot_w/2",
+      "z_root"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "hole_y1 + pin_w/2",
+      "z_root"
+     ],
+     [
+      "hole_y1 + pin_w/2",
+      "z_sh"
+     ],
+     [
+      "hole_y1 + pin_head_w/2",
+      "z_sh"
+     ],
+     [
+      "hole_y1 + pin_tip_w/2",
+      "z_tip"
+     ],
+     [
+      "hole_y1 + pin_slot_w/2",
+      "z_tip"
+     ],
+     [
+      "hole_y1 + pin_slot_w/2",
+      "z_root"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "hole_y2 - pin_w/2",
+      "z_root"
+     ],
+     [
+      "hole_y2 - pin_w/2",
+      "z_sh"
+     ],
+     [
+      "hole_y2 - pin_head_w/2",
+      "z_sh"
+     ],
+     [
+      "hole_y2 - pin_tip_w/2",
+      "z_tip"
+     ],
+     [
+      "hole_y2 - pin_slot_w/2",
+      "z_tip"
+     ],
+     [
+      "hole_y2 - pin_slot_w/2",
+      "z_root"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "hole_y2 + pin_w/2",
+      "z_root"
+     ],
+     [
+      "hole_y2 + pin_w/2",
+      "z_sh"
+     ],
+     [
+      "hole_y2 + pin_head_w/2",
+      "z_sh"
+     ],
+     [
+      "hole_y2 + pin_tip_w/2",
+      "z_tip"
+     ],
+     [
+      "hole_y2 + pin_slot_w/2",
+      "z_tip"
+     ],
+     [
+      "hole_y2 + pin_slot_w/2",
+      "z_root"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "pin_t",
+    "operation": "join",
+    "name": "SnapPins"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      "clamp_width/2",
+      "0",
+      "0"
+     ],
+     [
+      "clamp_width/2",
+      "0",
+      "gap"
+     ]
+    ],
+    "radius": "clamp_inner_r",
+    "name": "InnerFillet"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      "clamp_width/2",
+      "-clamp_spine_t",
+      "-clamp_arm_t"
+     ],
+     [
+      "clamp_width/2",
+      "-clamp_spine_t",
+      "gap + clamp_top_t"
+     ],
+     [
+      "clamp_width/2",
+      "clamp_top_len",
+      "gap + clamp_top_t"
+     ],
+     [
+      "clamp_width/2",
+      "arm_end",
+      "-clamp_arm_t"
+     ]
+    ],
+    "radius": "clamp_outer_r",
+    "name": "OuterFillet"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "desk keep-out (15 mm plate in the jaw)",
+   "kind": "clear",
+   "max_mm3": 0.5,
+   "known": "D1: inner fillet r=clamp.inner_r needs a desk edge radius >= 1.5 mm (panel edges are radiused)",
+   "steps": [
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       "-1",
+       "0",
+       "0"
+      ],
+      "length": "clamp_width + 2",
+      "width": "arm_end + 1",
+      "height": "desk_thickness",
+      "operation": "cut",
+      "targets": [
+       "Part"
+      ],
+      "name": "KeepOut"
+     }
+    }
+   ]
+  },
+  {
+   "name": "strip keep-out (only the pins enter the strip)",
+   "kind": "clear",
+   "max_mm3": 0.5,
+   "steps": [
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       "pin_t",
+       "strip_offset_y",
+       "-clamp_arm_t - strip_body_h"
+      ],
+      "length": "clamp_width",
+      "width": "strip_width",
+      "height": "strip_body_h",
+      "operation": "cut",
+      "targets": [
+       "Part"
+      ],
+      "name": "KeepOut"
+     }
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "name": "jaw opening > desk",
+   "value": "gap - desk_thickness",
+   "min": "0.5"
+  },
+  {
+   "name": "pin section fits hole (diag clearance)",
+   "value": "strip_hole_d - sqrt(pin_t^2 + pin_w^2)",
+   "min": "0.2"
+  },
+  {
+   "name": "pin head retention over hole",
+   "value": "pin_head_w - strip_hole_d",
+   "min": "0.6"
+  },
+  {
+   "name": "slot lets head pass the hole",
+   "value": "pin_slot_w - (pin_head_w - 2*sqrt((strip_hole_d/2)^2 - (pin_t/2)^2))",
+   "min": "0"
+  },
+  {
+   "name": "tine width >= 2 perimeters",
+   "value": "(pin_w - pin_slot_w)/2",
+   "min": "0.8"
+  },
+  {
+   "name": "strip clear of screw boss",
+   "value": "strip_offset_y - (screw_y + screw_boss_l/2)",
+   "min": "2"
+  },
+  {
+   "name": "material under nut trap",
+   "value": "screw_boss_h + clamp_arm_t - screw_nut_h",
+   "min": "3"
+  }
+ ],
+ "radii": [
+  {
+   "name": "M6 clearance hole r3.3",
+   "point": [
+    "clamp_width/2",
+    "screw_y",
+    "-clamp_arm_t"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "r": "screw_bolt_d/2"
+  }
+ ],
+ "probes": [
+  {
+   "name": "desk 25 mm rebuilds",
+   "set": {
+    "desk_thickness": "25 mm"
+   }
+  },
+  {
+   "name": "hole 5 mm rebuilds",
+   "set": {
+    "strip_hole_d": "5 mm",
+    "pin_w": "4 mm",
+    "pin_head_w": "6 mm"
+   }
+  },
+  {
+   "name": "snap pins exist",
+   "set": {},
+   "acts": "SnapPins"
+  }
+ ]
+}

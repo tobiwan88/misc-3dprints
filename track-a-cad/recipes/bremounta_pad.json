@@ -1,0 +1,101 @@
+{
+ "part": "bremounta_pad",
+ "params": [
+  "pad.size",
+  "pad.h",
+  "pad.clear",
+  "pad.pocket_d",
+  "pad.chamfer_top",
+  "pad.chamfer_bot"
+ ],
+ "derived": [],
+ "steps": [
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-pad_size/2",
+     "-pad_size/2",
+     "0"
+    ],
+    "length": "pad_size",
+    "width": "pad_size",
+    "height": "pad_h",
+    "name": "PadBlock",
+    "body_name": "Part"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      "0",
+      "-pad_size/2",
+      "pad_h"
+     ],
+     [
+      "0",
+      "pad_size/2",
+      "pad_h"
+     ],
+     [
+      "-pad_size/2",
+      "0",
+      "pad_h"
+     ],
+     [
+      "pad_size/2",
+      "0",
+      "pad_h"
+     ]
+    ],
+    "distance": "pad_chamfer_top",
+    "name": "PadChamferTop"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      "0",
+      "-pad_size/2",
+      "0"
+     ],
+     [
+      "0",
+      "pad_size/2",
+      "0"
+     ],
+     [
+      "-pad_size/2",
+      "0",
+      "0"
+     ],
+     [
+      "pad_size/2",
+      "0",
+      "0"
+     ]
+    ],
+    "distance": "pad_chamfer_bot",
+    "name": "PadChamferBot"
+   }
+  }
+ ],
+ "gaps": [
+  {
+   "name": "pad fits pocket with clearance",
+   "value": "pad_clear",
+   "min": "0.2"
+  }
+ ],
+ "probes": [
+  {
+   "name": "top chamfer cuts",
+   "set": {},
+   "acts": "PadChamferTop"
+  }
+ ]
+}

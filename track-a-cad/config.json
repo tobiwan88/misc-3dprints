@@ -1,0 +1,136 @@
+{
+ "desk": {
+  "thickness": 15.0,
+  "gap_extra": 1.0
+ },
+ "strip": {
+  "width": 58.0,
+  "hole_spacing": 48.0,
+  "hole_d": 4.5,
+  "flange_t": 3.0,
+  "offset_y": 24.0,
+  "body_h": 42.0
+ },
+ "clamp": {
+  "width": 25.0,
+  "spine_t": 6.0,
+  "top_t": 5.0,
+  "top_len": 35.0,
+  "arm_t": 6.0,
+  "arm_extra": 3.0,
+  "inner_r": 1.5,
+  "outer_r": 3.0
+ },
+ "screw": {
+  "y": 12.0,
+  "bolt_d": 6.6,
+  "nut_af": 10.2,
+  "nut_h": 5.4,
+  "boss_l": 18.0,
+  "boss_h": 7.0
+ },
+ "pin": {
+  "t": 2.4,
+  "w": 3.5,
+  "head_w": 5.4,
+  "slot_w": 1.7,
+  "tip_w": 3.0,
+  "head_len": 5.0,
+  "flange_clear": 0.3,
+  "root_overlap": 0.5
+ },
+ "print": {
+  "parts": {
+   "bremounta_uclamp": {
+    "material": "PETG",
+    "walls": 5,
+    "infill_pct": 40,
+    "orient": "x_up",
+    "supports": "none"
+   },
+   "bremounta_pad": {
+    "material": "PETG",
+    "walls": 5,
+    "infill_pct": 40,
+    "orient": "z_up",
+    "supports": "none"
+   }
+  },
+  "mass_model": {},
+  "p1s": {
+   "gap_mm": 10,
+   "margin_mm": 15,
+   "process": "0.20mm Standard @BBL X1C",
+   "filament": {
+    "PETG": "Bambu PETG HF @BBL P1S 0.4 nozzle"
+   },
+   "_doc": "plate -> [[part, copies]]; ':mirror' = mirror image across the bed X axis (other strip end); parts lie on their print face (print.parts.<part>.orient)",
+   "plates": {
+    "petg_bremounta_2strips": [
+     [
+      "bremounta_uclamp",
+      2
+     ],
+     [
+      "bremounta_uclamp:mirror",
+      2
+     ],
+     [
+      "bremounta_pad",
+      4
+     ]
+    ]
+   }
+  }
+ },
+ "uclamp": {
+  "width": 25.0,
+  "spine_t": 14.0,
+  "top_t": 12.0,
+  "top_len": 45.0,
+  "bot_t": 12.0,
+  "hook_t": 4.0,
+  "hook_h": 14.0,
+  "felt_t": 1.0,
+  "clear_top": 0.5,
+  "gap_bot": 1.0,
+  "front_clear": 1.0,
+  "relief_h": 3.0,
+  "relief_y": 6.0,
+  "inner_r_top": 3.0,
+  "inner_r_bot": 3.5,
+  "outer_r": 3.0,
+  "endstop_t": 3.0,
+  "endstop_h": 15.0,
+  "slot_chamfer": 0.5,
+  "felt_compress": 0.5
+ },
+ "uscrew": {
+  "y": 20.0,
+  "len": 25.0,
+  "bolt_d": 6.8,
+  "nut_af": 10.2,
+  "nut_h": 5.4,
+  "nut_clear": 0.3,
+  "boss_l": 18.0,
+  "boss_h": 14.5,
+  "floor": 4.0
+ },
+ "load": {
+  "design_n": 50.0,
+  "static_n": 4.0,
+  "clamp_force_n": 150.0,
+  "sigma_allow_mpa": 45.0,
+  "print_factor": 0.88,
+  "sf_min": 3.0,
+  "e_mpa": 2050.0
+ },
+ "pad": {
+  "size": 16.0,
+  "h": 8.6,
+  "clear": 0.3,
+  "pocket_d": 5.0,
+  "chamfer_top": 0.8,
+  "chamfer_bot": 0.3
+ }
+}
